@@ -1,0 +1,146 @@
+## annualized_and_scenarios.py
+Close 2027-06-30, my CVR $2.37: total 2.71%, annualized 4.93% vs bills 4.55% -> pickup 38bp a year
+Close 2027-06-30, Morgan Stanley plan at 9.8%, $3.81: total 4.12%, annualized 7.49% vs bills 4.55% -> pickup 294bp a year
+
+Value on Nov 30 2027 of $102.10 in bills: $106.61
+my case: on time $106.87, late $105.01, break $88.66
+   odds 85%/10%/5%: expected $105.77 vs bills $106.61 (-0.83)
+   odds 75%/15%/10%: expected $104.77 vs bills $106.61 (-1.84)
+   odds 90%/8%/2%: expected $106.36 vs bills $106.61 (-0.25)
+plan at 9.8%, break $96: on time $108.34, late $106.46, break $99.28
+   odds 85%/10%/5%: expected $107.70 vs bills $106.61 (+1.09)
+   odds 75%/15%/10%: expected $107.15 vs bills $106.61 (+0.55)
+   odds 90%/8%/2%: expected $108.01 vs bills $106.61 (+1.40)
+## arb_holders.py
+12 event-driven or multi-strategy holders in the top 60: 15.8m shares, 24.2% of 65.3m
+Dedicated merger-arb funds alone: 10.4m shares, 15.9%
+35% of the CVRs is about 22.9m
+## cms_office_claims.py
+2023 Pylarify  office/IDTF: 26,606 patient-days, 8.4 mCi per scan, Medicare allowed $140.7m = 16.5% of Pylarify revenue ($851m), an upper bound if centers buy below what Medicare allows
+2024 Pylarify  office/IDTF: 31,350 patient-days, 8.9 mCi per scan, Medicare allowed $174.5m = 16.5% of Pylarify revenue ($1,058m), an upper bound if centers buy below what Medicare allows
+2024 Illuccix  office/IDTF: 11,316 patient-days, 5.3 mCi per scan, Medicare allowed $62.1m
+2024 Posluma   office/IDTF: 2,711 patient-days, 6.2 mCi per scan, Medicare allowed $13.7m
+2024 Locametz  office/IDTF: 1,406 patient-days, 5.5 mCi per scan, Medicare allowed $8.1m
+Pylarify office patient-days 2023 -> 2024: +17.8%
+Pylarify share of 2024 Medicare office PSMA patient-days (four agents): 67.0%
+## cvr_model.py
+prostate  > $950m  $1.00  probability  82.4%
+prostate  > $1,100m  $1.00  probability   0.0%
+prostate  > $1,200m  $2.00  probability   0.0%
+prostate  > $1,500m  $2.00  probability   0.0%
+prostate  > $1,750m  $2.00  probability   0.0%
+neurology > $300m  $2.00  probability  62.1%
+neurology > $350m  $1.00  probability  23.6%
+definity  > $400m  $1.00  probability  68.2%
+Q4 trend: prostate $237.9m, neurology $50.6m, definity $86.2m
+2026 tracking vs plan: prostate 1.013, neurology 0.861, definity 0.999
+Model CVR: expected nominal $2.98, PV at close (15%) $1.77, PV at 9.8% $2.10
+
+CVR value the price implies (close Jun 30 2027):
+  90% odds: break $85.73 -> $4.26   break $96.00 -> $3.12
+  95% odds: break $85.73 -> $3.15   break $96.00 -> $2.61
+  98% odds: break $85.73 -> $2.54   break $96.00 -> $2.33
+
+Gap at 95% odds and ~$86 break: implied $3.15 vs model $1.77 = $1.39 a share (1.4% of the price)
+
+Sensitivity of the gap (implied minus model), low / high:
+  Closing odds 98% / 90%                 $ 0.78 / $ 2.49   (swing $1.72)
+  Neurology at plan / 75% of plan        $ 0.83 / $ 1.91   (swing $1.08)
+  Discount rate 9.8% / 20%               $ 1.05 / $ 1.65   (swing $0.60)
+  Break price $96 / $86                  $ 0.85 / $ 1.39   (swing $0.54)
+  Neurology momentum, exit rate vs 2027 plan $ 1.02 / $ 1.39   (swing $0.36)
+  Prostate 2030 drop 4.2% (plan) / 9%    $ 1.31 / $ 1.56   (swing $0.25)
+  Definity spread 2% / 6%                $ 1.30 / $ 1.42   (swing $0.12)
+  Neurology spread 25% / 15% (log)       $ 1.39 / $ 1.39   (swing $0.00)
+
+Required return instead of bills (95% odds, ~$86 break): implied CVR
+  4.55%: $3.15  gap $1.39
+  7.00%: $4.60  gap $2.84
+  10.00%: $6.38  gap $4.61
+
+Bull combination (neurology at plan, 4.2% prostate drop, 9.8%): model $2.86; implied at 98%/$96 $2.33
+## cvr_notch.py
+Shares at the record date: 65.3m, so each $1.00 of CVR is $65.3m
+Whole CVR at $12.00: $784m   in-plan $5.00: $326m   prostate $8.00: $522m
+prostate  2030: plan $991m vs hurdle $950m -> losing $41m of revenue (4.1%) saves $65.3m of CVR (1.6x the revenue lost)
+definity  2030: plan $408m vs hurdle $400m -> losing $8m of revenue (2.0%) saves $65.3m of CVR (8.2x the revenue lost)
+## cvr_under_plan.py
+prostate  > $950m  $1.00  plan best 991  headroom +4.3%  PAYS 2030
+prostate  > $1,100m  $1.00  plan best 991  headroom -9.9%  needs beat
+prostate  > $1,200m  $2.00  plan best 991  headroom -17.4%  needs beat
+prostate  > $1,500m  $2.00  plan best 991  headroom -33.9%  needs beat
+prostate  > $1,750m  $2.00  plan best 991  headroom -43.4%  needs beat
+neurology > $300m  $2.00  plan best 365  headroom +21.7%  PAYS 2029
+neurology > $350m  $1.00  plan best 365  headroom +4.3%  PAYS 2029
+definity  > $400m  $1.00  plan best 408  headroom +2.0%  PAYS 2030
+CVR paid under management plan: $5.00 of $12.00
+PV at 2026-07-31, 9.8% (Morgan Stanley got $3.51): $3.50
+PV at assumed close 2027-06-30, 9.8%: $3.81
+PV at assumed close 2027-06-30, 15.0%: $3.34
+PV at assumed close 2027-06-30, 20.0%: $2.96
+Coin-flip case, PV at 2027-06-30, 9.8%: $2.70 (nominal $3.50)
+Coin-flip case, PV at 2027-06-30, 15.0%: $2.37 (nominal $3.50)
+Coin-flip case with neurology at 84% of plan, PV at 2027-06-30, 15.0%: $1.23 (nominal $2.00)
+## financing_and_holders.py
+Farallon sold 2,472,225 shares in Q3 2026 (8.6% -> 4.8%)
+Committed debt $5,375m vs CapVest equity $2,346m: debt is 70% of committed funding
+## opps_payment_gap.py
+Pylarify  July 2026 K $  346.49   proposed 2027 K $  362.13
+Illuccix  July 2026 K $  478.52   proposed 2027 K $  510.21
+Posluma   July 2026 G $  727.56   proposed 2027 K $  384.36
+Gozellix  July 2026 G $ 1171.30   proposed 2027 G $ 1171.30
+Locametz  July 2026 K $  362.50   proposed 2027 K $  360.57
+Posluma losing pass-through: -47.2% per millicurie
+Gozellix (on pass-through) vs Illuccix (off), same molecule, July 2026: 2.45x per millicurie
+## plan_vs_actual.py
+prostate  plan 2026 $946m, 9M actual $720.2m, Q4 needs $225.8m vs Q3 $238.9m; Q4 flat on Q3 gives $959.2m (+1.4% vs plan)
+neurology plan 2026 $199m, 9M actual $120.6m, Q4 needs $78.4m vs Q3 $45.6m; Q4 flat on Q3 gives $166.2m (-16.5% vs plan)
+definity  plan 2026 $345m, 9M actual $258.6m, Q4 needs $86.4m vs Q3 $85.7m; Q4 flat on Q3 gives $344.3m (-0.2% vs plan)
+If neurology stays 16% below plan every year, its best 2028-30 year is $305m: $300m tier clears by +1.6%, $350m tier misses by -12.9%
+prostate  H1 2026 $481.3m, plan implies H2 $464.7m (-3% on H1), Q3 actual $238.9m vs $232.4m a quarter implied
+neurology H1 2026 $75.1m, plan implies H2 $123.9m (+65% on H1), Q3 actual $45.6m vs $62.0m a quarter implied
+definity  H1 2026 $172.9m, plan implies H2 $172.1m (-0% on H1), Q3 actual $85.7m vs $86.0m a quarter implied
+## price_per_dose.py
+Q4 2025 Pylarify revenue vs Q4 2024: -9.7%
+Q4 2025 dose volume (management, approximate): +4%
+Implied net revenue per dose: -13.2%
+  same with 3% volume: -12.3%
+## protection_clocks.py
+Pylarify pass-through                         ends 2024-12-31  ->  5.0 years before 1 Jan 2030 (actual)
+Gozellix pass-through                         ends 2028-09-30  ->  1.3 years before 1 Jan 2030 (3-year maximum assumed)
+Pylarify TruVu pass-through                   ends 2029-09-30  ->  0.3 years before 1 Jan 2030 (3-year maximum assumed)
+Pylarify NCE exclusivity                      ends 2026-05-26  ->  3.6 years before 1 Jan 2030 (actual)
+30-month stay for a generic filed Dec 2026    ends 2029-06-13  ->  0.6 years before 1 Jan 2030 (hypothetical filer; none on FDA PIV list 23 Nov 2026)
+## psma_share.py
+Q3 2025: Pylarify $240.6m, Telix PM $155m, Pylarify share of the two 60.8%
+Q3 2026: Pylarify $238.9m, Telix PM $201m, Pylarify share of the two 54.3%
+Combined growth +11.2%, Pylarify -0.7%, Telix PM +29.7%
+## spread_math.py
+Price $102.10 vs cash $102.50: gross cash spread $0.40 (0.39%)
+Regulatory reverse termination fee per share: $1.53 (1.5% of cash equity value)
+Cash equity value at $102.50: $6.69bn
+close 2027-03-31: t=0.30y  T-bill hurdle $103.50  CVR must be worth >= $1.00 at 100% completion
+close 2027-06-30: t=0.55y  T-bill hurdle $104.66  CVR must be worth >= $2.16 at 100% completion
+close 2027-08-02: t=0.64y  T-bill hurdle $105.08  CVR must be worth >= $2.58 at 100% completion
+close 2027-11-30: t=0.97y  T-bill hurdle $106.61  CVR must be worth >= $4.11 at 100% completion
+Implied completion odds, close 2027-06-30 (rows: CVR value at close; cols: break price incl. fee):
+  CVR $2.00  break $85.73: 100.8%   break $96.00: 101.9%
+  CVR $2.37  break $85.73:  98.9%   break $96.00:  97.6%
+  CVR $3.00  break $85.73:  95.7%   break $96.00:  91.1%
+  CVR $3.81  break $85.73:  92.0%   break $96.00:  84.0%
+  CVR $5.00  break $85.73:  86.9%   break $96.00:  75.3%
+Morgan Stanley fee $81m vs regulatory break fee $100m = 81%
+## tieout.py
+tieout ok
+## tpt_clock.py
+2024 -> 2025 (TPT expired 2024-12-31): -6.5%
+9M 2025 -> 9M 2026: -3.8%
+Plan 2029 -> 2030: -4.2%
+Largest 2030 drop from plan 2029 that still clears $950m: 8.1%
+2030 if a 2025-sized drop repeats from plan 2029: $967m
+Pylarify        2022-01-01 to 2024-12-31: 3.00 years (actual)
+Illuccix        2022-07-01 to 2025-06-30: 3.00 years (actual)
+Locametz        2022-10-01 to 2025-09-30: 3.00 years (actual)
+Posluma         2023-10-01 to 2026-09-30: 3.00 years (actual)
+Gozellix        2025-10-01 to 2028-09-30: 3.00 years (end assumes the same 3 years)
+Pylarify TruVu  2026-10-01 to 2029-09-30: 3.00 years (end assumes the same 3 years)
