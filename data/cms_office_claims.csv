@@ -1,0 +1,6 @@
+year,hcpcs,product,place_of_service,beneficiaries,bene_day_services,units_mci,avg_medicare_allowed_per_unit,source
+2023,A9595,Pylarify,O,24756,26606,224811.2,625.85255165,CMS Medicare Physician & Other Practitioners by Geography and Service 2023 (National) dataset ddee9e22-7889-4bef-975a-7853e4cd0fbb
+2024,A9595,Pylarify,O,29154,31350,278723.2,625.94449669,same 2024 dataset 6fea9d79-0129-4e4c-b1b8-23cd86a4f435
+2024,A9596,Illuccix,O,10586,11316,60078.8,1033.3261505,same 2024 dataset
+2024,A9608,Posluma,O,2642,2711,16870.7,812.14603958,same 2024 dataset
+2024,A9800,Locametz,O,1339,1406,7667.1,1056.9619165,same 2024 dataset

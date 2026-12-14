@@ -1,0 +1,8 @@
+period,revenue_musd,tpt_status,source
+2023,851.303,TPT (yr 2 of 3),10-K FY2025
+2024,1057.834,TPT (yr 3 of 3; expired 2024-12-31),10-K FY2025
+2025,989.116,no TPT; separate payment at MUC,10-K FY2025
+9M2025,748.912,no TPT,10-Q Q3 2026
+9M2026,720.220,no TPT (TruVu TPT from 2026-10-01),10-Q Q3 2026
+Q4_2024,265.953,TPT (last quarter),Lantheus Q4 2025 release 26 Feb 2026
+Q4_2025,240.204,no TPT,Lantheus Q4 2025 release 26 Feb 2026

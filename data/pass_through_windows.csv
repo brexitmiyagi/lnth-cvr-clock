@@ -1,0 +1,7 @@
+agent,owner,code,tpt_start,tpt_end,note,source
+Pylarify,Lantheus,A9595,2022-01-01,2024-12-31,actual,Lantheus 10-K FY2025; CMS Transmittal 13032 (pass-through ending 2024-12-31)
+Illuccix,Telix,A9596,2022-07-01,2025-06-30,actual,Telix via AuntMinnie 30 May 2022 (start); CMS Transmittal 13258 and July 2025 I/OCE (A9596 G to K from 2025-07-01)
+Locametz,Novartis,A9800,2022-10-01,2025-09-30,actual,Novartis Locametz reimbursement guide May 2025 (start); CMS Transmittal 13425 Table 10 (end)
+Posluma,Blue Earth (Bracco),A9608,2023-10-01,2026-09-30,actual,Blue Earth release 26 Sep 2023; CMS Transmittal 13978 (29 Sep 2026)
+Gozellix,Telix,A9616,2025-10-01,2028-09-30,end assumes the same 3 years,CMS Transmittal 13425 Table 8 (start); end is my assumption
+Pylarify TruVu,Lantheus,A9613,2026-10-01,2029-09-30,end assumes the same 3 years,CMS Transmittal 13978 (start); end is my assumption

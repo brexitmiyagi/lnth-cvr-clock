@@ -1,0 +1,4 @@
+table,hcpcs,descriptor,status,source
+Table 8 new pass-through codes effective 2026-10-01,A9613,Piflufolastat f 18 (pylarify truvu) diagnostic 1 millicurie,SI G APC 0962,CMS Transmittal 13978 / CR 14589 (29 Sep 2026)
+Table 9 pass-through ending 2026-09-30,A9608,Flotufolastat F 18 diagnostic 1 millicurie,July SI G -> October SI K APC 9254,CMS Transmittal 13978 / CR 14589 (29 Sep 2026)
+Table 13 descriptor change 2026-10-01,A9595,Piflufolastat f-18 -> Piflufolastat f 18 (pylarify),descriptor change,CMS Transmittal 13978 / CR 14589 (29 Sep 2026)
